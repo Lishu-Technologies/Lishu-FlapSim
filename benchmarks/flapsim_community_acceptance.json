@@ -1,0 +1,95 @@
+{
+  "edition": "community-agpl",
+  "version": "1.5.0",
+  "all_pass": true,
+  "suite1_wind_tunnel_dynamic_stall": {
+    "in_sample_calibration_80runs": {
+      "GLASGOW_NACA0015": {
+        "runs": 40,
+        "gk_median_R2": 0.9825,
+        "gk_median_RMSE": 0.0883,
+        "gk_hysteresis_ratio": 1.019,
+        "qs_bem_median_R2": 0.8092,
+        "qs_bem_median_RMSE": 0.1899,
+        "r2_gain_vs_qs_bem": 0.1733
+      },
+      "NREL_NACA4415": {
+        "runs": 40,
+        "gk_median_R2": 0.578,
+        "gk_median_RMSE": 0.2124,
+        "gk_hysteresis_ratio": 0.919,
+        "qs_bem_median_R2": -1.5915,
+        "qs_bem_median_RMSE": 0.4527,
+        "r2_gain_vs_qs_bem": 2.1695
+      }
+    },
+    "blind_held_out_unseen_airfoils": {
+      "GLASGOW_NACA0030": {
+        "runs": 218,
+        "gk_median_R2": 0.5891,
+        "gk_median_RMSE": 0.2357,
+        "gk_hysteresis_ratio": 0.746,
+        "qs_bem_median_R2": 0.2053,
+        "qs_bem_median_RMSE": 0.3109,
+        "r2_gain_vs_qs_bem": 0.3838
+      },
+      "CENER_NACA64418": {
+        "runs": 22,
+        "gk_median_R2": 0.7341,
+        "gk_median_RMSE": 0.2195,
+        "gk_hysteresis_ratio": 0.682,
+        "qs_bem_median_R2": -0.4541,
+        "qs_bem_median_RMSE": 0.4509,
+        "r2_gain_vs_qs_bem": 1.1882
+      },
+      "NREL_LS1_0417MOD": {
+        "runs": 60,
+        "gk_median_R2": 0.5668,
+        "gk_median_RMSE": 0.1924,
+        "gk_hysteresis_ratio": 0.995,
+        "qs_bem_median_R2": -2.3302,
+        "qs_bem_median_RMSE": 0.5717,
+        "r2_gain_vs_qs_bem": 2.897
+      },
+      "NREL_S809": {
+        "runs": 50,
+        "gk_median_R2": 0.3416,
+        "gk_median_RMSE": 0.2618,
+        "gk_hysteresis_ratio": 0.741,
+        "qs_bem_median_R2": -0.1216,
+        "qs_bem_median_RMSE": 0.3078,
+        "r2_gain_vs_qs_bem": 0.4632
+      }
+    },
+    "blind_held_out_total_runs": 350,
+    "per_step_us": 2.13,
+    "pass": true
+  },
+  "suite2_global_built_ornithopters": {
+    "evaluation_type": "in_sample_calibrated_pure_geometry_no_name_peeking",
+    "n_lift": 71,
+    "lift_log10_R2": 0.7414,
+    "n_power": 28,
+    "power_log10_R2": 0.8791,
+    "power_within_2x_pct": 89.3,
+    "mass_stratified_audit": {
+      "micro_0_50g": {
+        "n": 12,
+        "within_2x_pct": 91.7,
+        "median_pred_over_meas": 1.29
+      },
+      "mid_50_250g": {
+        "n": 4,
+        "within_2x_pct": 100.0,
+        "median_pred_over_meas": 1.06
+      },
+      "large_250_1500g": {
+        "n": 12,
+        "within_2x_pct": 83.3,
+        "median_pred_over_meas": 0.98
+      }
+    },
+    "pass": true
+  },
+  "total_runtime_s": 1.05
+}

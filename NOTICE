@@ -1,0 +1,35 @@
+Lishu-FlapSim Community Edition v1.5
+Copyright 2026 Lishu Technologies
+
+===============================================================================
+1. EXTERNAL OPEN VALIDATION DATASETS (NOT BUNDLED IN THIS REPOSITORY)
+===============================================================================
+Lishu-FlapSim does NOT redistribute external third-party experimental datasets
+inside this repository. The `flapsim fetch-data` command downloads public
+benchmark data directly from Zenodo under each dataset's own upstream license:
+
+  - Z1: GRIFFIN Ornithopter Perching Flight Logs
+        DOI: 10.5281/zenodo.3929702 | License: CC-BY-4.0
+        Source: GRVC Robotics Lab, University of Seville
+
+  - Z2: CENER / Glasgow / NREL / Oldenburg Unsteady Airfoil Wind-Tunnel Database
+        DOI: 10.5281/zenodo.1135424 | License: CC-BY-SA-4.0
+        Note: Because Z2 is licensed under CC-BY-SA-4.0 (ShareAlike), this
+        dataset is NEVER bundled with Lishu-FlapSim. Any redistribution or
+        adaptation of Z2 itself must comply with CC-BY-SA-4.0.
+
+  - Z3: Global Ornithopter Morphology & Power Survey (2026)
+        DOI: 10.5281/zenodo.25057327 | License: CC-BY-4.0
+
+  - Z4: Tailless Ornithopter Crosswind Flight Dataset
+        DOI: 10.5281/zenodo.5016498 / 10.5061/dryad.sc33r78 | License: CC0-1.0
+
+===============================================================================
+2. THIRD-PARTY TRADEMARK DISCLAIMER
+===============================================================================
+Third-party platform names referenced solely inside `flapsim/airframes.py` as
+open academic validation benchmarks (such as "SmartBird", "DelFly", "E-Flap",
+"RoboFalcon", and "JT-fly") are trademarks or research project names of their
+respective owners (e.g., Festo SE & Co. KG, TU Delft MAVLab, GRVC Seville,
+Northwestern Polytechnical University). Lishu Technologies is not affiliated
+with, endorsed by, or sponsored by any of those organizations.
