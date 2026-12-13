@@ -1,19 +1,21 @@
-"""Command-Line Interface for Lishu-FlapSim Community Edition (`flapsim`)."""
+"""Command-Line Interface for Lishu-FlapSim Community Edition v2.0 (`flapsim`)."""
 from __future__ import annotations
 
 import argparse
 import json
 
+from flapsim.acoustics_2d import demo_tandem_phase_stealth
 from flapsim.airframes import list_airframes
 from flapsim.core_2d import predict_ornithopter_power_and_lift_v15
 from flapsim.datasets import fetch_zenodo_benchmarks
+from flapsim.fsi_2d import sweep_spar_gj_2d
 from flapsim.validate import run_community_validations
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
         prog="flapsim",
-        description="Lishu-FlapSim Community v1.5 (AGPL-3.0): Causal 2D Dynamic Stall & Ornithopter Design Auditor",
+        description="Lishu-FlapSim Community v2.0 (AGPL-3.0): Causal 2D Dynamic Stall, FSI, Acoustics & Design Auditor",
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
 
@@ -26,6 +28,15 @@ def main() -> None:
     p_aud.add_argument("--speed", type=float, default=None, help="Forward cruise speed in m/s (omit for hover)")
     p_aud.add_argument("--ar", type=float, default=5.1, help="Wing aspect ratio (default: 5.1)")
     p_aud.add_argument("--resonant", action="store_true", help="Enable tuned torsion spring inertial recovery")
+
+    p_fsi = sub.add_parser("fsi-sweep", help="2D causal aeroelastic spar-GJ sweep & torsional flutter check")
+    p_fsi.add_argument("--span", type=float, default=0.80, help="Wingspan in meters (default: 0.80)")
+    p_fsi.add_argument("--chord", type=float, default=0.13, help="Mean chord in meters (default: 0.13)")
+    p_fsi.add_argument("--hz", type=float, default=8.0, help="Flapping frequency in Hz (default: 8.0)")
+    p_fsi.add_argument("--speed", type=float, default=6.5, help="Cruise speed in m/s (default: 6.5)")
+
+    p_ac = sub.add_parser("acoustics-demo", help="500 Hz Curle dipole tandem phase-cancellation stealth demo (dBA)")
+    p_ac.add_argument("--hz", type=float, default=10.0, help="Flapping frequency in Hz (default: 10.0)")
 
     p_fetch = sub.add_parser("fetch-data", help="Download open Zenodo wind-tunnel & ornithopter validation datasets")
     p_fetch.add_argument("--dest", type=str, default=None, help="Target directory (default: ~/.cache/lishu-flapsim/datasets)")
@@ -46,6 +57,10 @@ def main() -> None:
             speed_mps=args.speed, aspect_ratio=args.ar, is_resonant_spring=args.resonant,
         )
         print(json.dumps(res, indent=2, ensure_ascii=False))
+    elif args.cmd == "fsi-sweep":
+        print(json.dumps(sweep_spar_gj_2d(span_m=args.span, chord_m=args.chord, f_hz=args.hz, v_cruise_mps=args.speed), indent=2, ensure_ascii=False))
+    elif args.cmd == "acoustics-demo":
+        print(json.dumps(demo_tandem_phase_stealth(f_hz=args.hz), indent=2, ensure_ascii=False))
     elif args.cmd == "fetch-data":
         fetch_zenodo_benchmarks(dest_dir=args.dest)
     elif args.cmd == "validate":

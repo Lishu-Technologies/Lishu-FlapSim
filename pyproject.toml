@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lishu-flapsim"
-version = "1.5.0"
-description = "Lishu-FlapSim Community: Causal 2D Dynamic Stall Engine & Physics-Complete Ornithopter Power/Lift Auditor (Blind-Validated Across 350 Unseen Wind-Tunnel Runs & 71 Built Airframes)"
+version = "2.0.0"
+description = "Lishu-FlapSim Community v2.0: Causal 2D Dynamic Stall, Aeroelastic FSI, Curle Acoustics & Ornithopter Design Auditor (Blind-Validated Across 350 Unseen Wind-Tunnel Runs & 71 Built Airframes)"
 readme = "README.md"
 license = {file = "LICENSE"}
 requires-python = ">=3.10"
