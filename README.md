@@ -1,5 +1,9 @@
 # ⚡ Lishu-FlapSim v2.0 · Causal Unsteady Aerodynamics, Aeroelastic FSI & Ornithopter Digital Wind Tunnel
 
+[![License](https://img.shields.io/badge/License-AGPL_3.0_%2F_Commercial-blue.svg)](LICENSE)
+[![Pro Enterprise Demo](https://img.shields.io/badge/FlapSim_Pro_Demo-16K_GPU_%26_Inverse_CAD-00C896.svg)](https://github.lishudijun.com/demo/#flapsim)
+[![Portal](https://img.shields.io/badge/Lishu_Portal-github.lishudijun.com-111111.svg)](https://github.lishudijun.com/)
+
 **Lishu-FlapSim v2.0** is a strictly causal, real-time unsteady aerodynamics, aeroelastic FSI, and compact-dipole aeroacoustics engine for bio-inspired ornithopters — verified across **430 real wind-tunnel dynamic stall runs** (**350 strictly frozen blind held-out runs across 4 unseen airfoil families**) and **71 real built ornithopters (0.8 g – 1,000 g)**.
 
 > **中文简介**：面向高校科研课题组、仿生扑翼无人机研发团队与飞控研究者的非定常气动与设计审计引擎。本仓库为严格物理隔离的 **Community v2.0 开源引流版（AGPL-3.0 / 商业双许可，纯 NumPy 零重依赖）**，开放 2D 因果动态失速核、2D 因果气弹扭转（FSI）演示、500 Hz Curle 声学 dBA 计算器、纯几何功率审计与 350 组未见翼型盲测复现脚本；**v2.0 Pro 闭源商业版**（RTX 3060 单卡 **`71.0 亿` 机步/秒 Triton 16,384 架万机并行**、**可微逆向气动 CAD 自动设计**、**`1.63 KB` 零泄漏混合微残差核把厚翼 `S809` 盲测从 `0.3416` 推至 `0.7417`**、500 Hz 3D MuJoCo 尾流引擎、白盒断翼自救飞控与 **WarpBit 384B 密钥防盗水印**）仅通过商业授权交付。
