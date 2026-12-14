@@ -1,0 +1,32 @@
+{
+  "title": "Lishu-FlapSim v2.0: 2D Causal Fluid-Structure Interaction & Curle Aeroacoustics Ornithopter Simulator",
+  "description": "Open-core biomimetic ornithopter simulator combining 2D causal fluid-structure interaction (FSI), conservation-aware unsteady aerodynamics, and Curle aeroacoustics.",
+  "upload_type": "software",
+  "license": "agpl-3.0-only",
+  "creators": [
+    {
+      "name": "Li, Shu",
+      "affiliation": "Lishu Technologies"
+    }
+  ],
+  "keywords": [
+    "ornithopter",
+    "flapping wing",
+    "FSI",
+    "Curle aeroacoustics",
+    "unsteady aerodynamics",
+    "physics engine"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Lishu-Technologies/Lishu-FlapSim",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.lishudijun.com/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}
