@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "lishu-flapsim"
-version = "2.0.0"
-description = "Lishu-FlapSim Community v2.0: Causal 2D Dynamic Stall, Aeroelastic FSI, Curle Acoustics & Ornithopter Design Auditor (Blind-Validated Across 350 Unseen Wind-Tunnel Runs & 71 Built Airframes)"
+name = "lishu-ornithocore"
+version = "2.1.0"
+description = "Lishu-OrnithoCore Community v2.1: Causal 2D Dynamic Stall, Aeroelastic FSI, Curle Aeroacoustics & Ornithopter Design Auditor (Blind-Validated Across 350 Unseen Wind-Tunnel Runs & 71 Built Airframes)"
 readme = "README.md"
 license = {file = "LICENSE"}
 requires-python = ">=3.10"
@@ -15,8 +15,8 @@ dependencies = [
 ]
 
 [project.scripts]
-flapsim = "flapsim.cli:main"
+ornithocore = "ornithocore.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["flapsim*"]
+include = ["ornithocore*"]

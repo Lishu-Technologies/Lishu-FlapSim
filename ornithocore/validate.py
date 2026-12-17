@@ -1,4 +1,4 @@
-"""Lishu-FlapSim Community Validation Runner (Open Benchmarks: Suite 1A/1B + Suite 2).
+"""Lishu-OrnithoCore Community Validation Runner (Open Benchmarks: Suite 1A/1B + Suite 2).
 
 Scientific Rigor Standards:
   - Suite 1A (In-Sample Calibration, 80 runs): Glasgow NACA 0015 + NREL NACA 4415.
@@ -8,7 +8,7 @@ Scientific Rigor Standards:
     71/28 real built ornithopters (Zenodo 25057327) with mass-stratified audit.
 
 Note: 3D 500 Hz MuJoCo closed-loop verification (Suite 3) and 6-DOF Cross-Flow Coanda Manta
-control verification (Suite 4) are part of the closed-source `Lishu-FlapSim Pro` edition.
+control verification (Suite 4) are part of the closed-source `Lishu-OrnithoCore Pro` edition.
 """
 from __future__ import annotations
 
@@ -21,11 +21,11 @@ import zipfile
 import numpy as np
 import pandas as pd
 
-from flapsim.core_2d import (
+from ornithocore.core_2d import (
     eval_airfoil_dynamic_stall_v15,
     predict_ornithopter_power_and_lift_v15,
 )
-from flapsim.datasets import resolve_dataset_root
+from ornithocore.datasets import resolve_dataset_root
 
 
 def _r2_rmse(yt: np.ndarray, yp: np.ndarray) -> tuple[float, float]:
@@ -89,7 +89,7 @@ def validate_suite1_wind_tunnel(data_dir: Path) -> dict:
     """Suite 1: In-Sample Calibration (80 runs) + Strictly Frozen Blind Held-Out (4 unseen airfoils, 350 runs)."""
     z2_path = data_dir / "Z2_CENER_Unsteady_Airfoil_WT" / "data_ASCI.zip"
     if not z2_path.exists():
-        return {"status": "SKIPPED_RUN_FETCH_DATA", "hint": "Run `flapsim fetch-data` to download Zenodo datasets.", "pass": False}
+        return {"status": "SKIPPED_RUN_FETCH_DATA", "hint": "Run `ornithocore fetch-data` to download Zenodo datasets.", "pass": False}
 
     step_us: list[float] = []
     in_sample = {}
@@ -133,7 +133,7 @@ def validate_suite2_built_ornithopters(data_dir: Path) -> dict:
     """Suite 2: Pure Geometry-Only Power & Lift Scaling (ZERO platform-name peeking) + Mass-Stratified Audit."""
     z3_path = data_dir / "Z3_Ornithopter_Global_Survey_2026" / "Survey_data.zip"
     if not z3_path.exists():
-        return {"status": "SKIPPED_RUN_FETCH_DATA", "hint": "Run `flapsim fetch-data` to download Zenodo datasets.", "pass": False}
+        return {"status": "SKIPPED_RUN_FETCH_DATA", "hint": "Run `ornithocore fetch-data` to download Zenodo datasets.", "pass": False}
     with zipfile.ZipFile(z3_path) as zf:
         df = pd.read_csv(io.BytesIO(zf.read("Survey_data/configuration_observations.csv")))
     for c in ["mass_g", "span_mm", "wingbeat_hz", "speed_m_s", "power_W"]:
@@ -188,7 +188,7 @@ def run_community_validations(save_json_path: str | None = None, data_dir: str |
     t0 = time.perf_counter()
     droot = resolve_dataset_root(data_dir)
     print("=" * 88)
-    print("  LISHU-FLAPSIM v1.5 COMMUNITY · OPEN BENCHMARK & BLIND HELD-OUT VALIDATION")
+    print("  LISHU-ORNITHOCORE v2.1 COMMUNITY · OPEN BENCHMARK & BLIND HELD-OUT VALIDATION")
     print(f"  Dataset root: {droot}")
     print("=" * 88)
 
@@ -212,7 +212,7 @@ def run_community_validations(save_json_path: str | None = None, data_dir: str |
     all_ok = all(x.get("pass", False) for x in (s1, s2))
     res = {
         "edition": "community-agpl",
-        "version": "1.5.0",
+        "version": "2.1.0",
         "all_pass": bool(all_ok),
         "suite1_wind_tunnel_dynamic_stall": s1,
         "suite2_global_built_ornithopters": s2,

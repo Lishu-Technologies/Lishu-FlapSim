@@ -1,14 +1,16 @@
-"""Automated pytest verification suite for Lishu-FlapSim Community v2.0."""
+"""Automated pytest verification suite for Lishu-OrnithoCore Community v2.1."""
 
 from __future__ import annotations
 
 import numpy as np
 
-from flapsim import (
+from ornithocore import (
     AIRFRAME_ZOO,
+    EXCLUDED_ACOUSTIC_SOURCES,
     AeroelasticWingSpec2D,
     BidirectionalFSIWing2D,
     compute_curle_acoustics_2d,
+    demo_tandem_phase_acoustics,
     demo_tandem_phase_stealth,
     eval_airfoil_dynamic_stall_v15,
     iec_a_weighting_db,
@@ -52,9 +54,10 @@ def test_bidirectional_fsi_and_spar_sweep():
     sweep = sweep_spar_gj_2d(span_m=0.80, chord_m=0.13, f_hz=8.0, v_cruise_mps=6.5)
     assert isinstance(sweep, list)
     assert len(sweep) >= 3
+    assert any(row["flutter_detected"] for row in sweep)
 
 
-def test_curle_acoustics_and_a_weighting():
+def test_curle_acoustics_honest_scope_and_a_weighting():
     a_1k = float(iec_a_weighting_db(np.array([1000.0]))[0])
     assert abs(a_1k) < 0.05
 
@@ -63,8 +66,12 @@ def test_curle_acoustics_and_a_weighting():
     fx = 0.4 * np.cos(2.0 * np.pi * 10.0 * t)
     ac = compute_curle_acoustics_2d(fz, fx, dt=0.002)
     assert isinstance(ac, dict)
-    assert any(isinstance(v, (int, float)) and np.isfinite(v) for v in ac.values())
+    assert ac["loading_oaspl_1m_db"] > 40.0
+    # Broadband aero floor prevents unphysical negative-dBA artifacts at 1 m
+    assert ac["aero_total_est_1m_dba"] > 20.0
+    assert ac["excluded_sources"] == EXCLUDED_ACOUSTIC_SOURCES
 
-    demo = demo_tandem_phase_stealth(f_hz=10.0)
-    assert isinstance(demo, dict)
-    assert len(demo) > 0
+    demo = demo_tandem_phase_acoustics(f_hz=10.0)
+    assert demo == demo_tandem_phase_stealth(f_hz=10.0)
+    assert demo["loading_oaspl_reduction_90_vs_0_db"] > 4.0
+    assert demo["ripple_reduction_180_vs_0_pct"] > 60.0

@@ -1,13 +1,13 @@
-"""Lishu-FlapSim Community v2.0: Open 2D Causal Aeroelastic FSI Demonstration (Pure NumPy).
+"""Lishu-OrnithoCore Community v2.1: Open 2D Causal Aeroelastic FSI Demonstration (Pure NumPy).
 
 Models a single-strip 2-mode causal Fluid-Structure Interaction (FSI) wing:
   - Mode 1: Passive spanwise torsional twist theta(t) driven by aerodynamic pitching moment around carbon spar GJ
   - Mode 2: Chordwise membrane camber flex gamma(t) driven by aerodynamic normal load
 Detects torsional flutter divergence when spar GJ is undersized.
 
-Note: Multi-strip 3D MuJoCo FSI, RTX 3060 16,384-airframe Triton GPU parallelization, differentiable
-inverse CAD optimization, and the 1.63 KB blind wind-tunnel micro-residual hybrid core are part of
-the closed-source `Lishu-FlapSim Pro` edition.
+Note: 6-strip (3-point Gauss-Legendre x tandem) GPU Triton parallelization, differentiable cruise+hover
+inverse CAD optimization, 3D MuJoCo closed-loop FSI, and the 1.63 KB blind wind-tunnel micro-residual
+hybrid core are part of the closed-source `Lishu-OrnithoCore Pro` edition.
 """
 
 from __future__ import annotations

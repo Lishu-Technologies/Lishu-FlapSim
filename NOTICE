@@ -1,11 +1,11 @@
-Lishu-FlapSim Community Edition v1.5
+Lishu-OrnithoCore Community Edition v2.1 (formerly Lishu-FlapSim)
 Copyright 2026 Lishu Technologies
 
 ===============================================================================
 1. EXTERNAL OPEN VALIDATION DATASETS (NOT BUNDLED IN THIS REPOSITORY)
 ===============================================================================
-Lishu-FlapSim does NOT redistribute external third-party experimental datasets
-inside this repository. The `flapsim fetch-data` command downloads public
+Lishu-OrnithoCore does NOT redistribute external third-party experimental datasets
+inside this repository. The `ornithocore fetch-data` command downloads public
 benchmark data directly from Zenodo under each dataset's own upstream license:
 
   - Z1: GRIFFIN Ornithopter Perching Flight Logs
@@ -15,7 +15,7 @@ benchmark data directly from Zenodo under each dataset's own upstream license:
   - Z2: CENER / Glasgow / NREL / Oldenburg Unsteady Airfoil Wind-Tunnel Database
         DOI: 10.5281/zenodo.1135424 | License: CC-BY-SA-4.0
         Note: Because Z2 is licensed under CC-BY-SA-4.0 (ShareAlike), this
-        dataset is NEVER bundled with Lishu-FlapSim. Any redistribution or
+        dataset is NEVER bundled with Lishu-OrnithoCore. Any redistribution or
         adaptation of Z2 itself must comply with CC-BY-SA-4.0.
 
   - Z3: Global Ornithopter Morphology & Power Survey (2026)
@@ -27,7 +27,7 @@ benchmark data directly from Zenodo under each dataset's own upstream license:
 ===============================================================================
 2. THIRD-PARTY TRADEMARK DISCLAIMER
 ===============================================================================
-Third-party platform names referenced solely inside `flapsim/airframes.py` as
+Third-party platform names referenced solely inside `ornithocore/airframes.py` as
 open academic validation benchmarks (such as "SmartBird", "DelFly", "E-Flap",
 "RoboFalcon", and "JT-fly") are trademarks or research project names of their
 respective owners (e.g., Festo SE & Co. KG, TU Delft MAVLab, GRVC Seville,

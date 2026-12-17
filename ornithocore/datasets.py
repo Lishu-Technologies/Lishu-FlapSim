@@ -1,8 +1,8 @@
-"""Runtime dataset resolver & Zenodo fetcher for Lishu-FlapSim open validation benchmarks.
+"""Runtime dataset resolver & Zenodo fetcher for Lishu-OrnithoCore open validation benchmarks.
 
 External experimental datasets (including CC-BY-SA-4.0 wind-tunnel data) are NOT bundled inside
-the Lishu-FlapSim Python package. Users download them directly from Zenodo at runtime via:
-    flapsim fetch-data
+the Lishu-OrnithoCore Python package. Users download them directly from Zenodo at runtime via:
+    ornithocore fetch-data
 """
 from __future__ import annotations
 
@@ -41,10 +41,10 @@ ZENODO_RECORDS = {
 
 
 def default_cache_dir() -> Path:
-    env = os.environ.get("FLAPSIM_DATA_DIR")
+    env = os.environ.get("ORNITHOCORE_DATA_DIR") or os.environ.get("FLAPSIM_DATA_DIR")
     if env:
         return Path(env)
-    return Path.home() / ".cache" / "lishu-flapsim" / "datasets"
+    return Path.home() / ".cache" / "lishu-ornithocore" / "datasets"
 
 
 def resolve_dataset_root(explicit_dir: str | Path | None = None) -> Path:
@@ -52,10 +52,11 @@ def resolve_dataset_root(explicit_dir: str | Path | None = None) -> Path:
     candidates: list[Path] = []
     if explicit_dir:
         candidates.append(Path(explicit_dir))
-    env = os.environ.get("FLAPSIM_DATA_DIR")
+    env = os.environ.get("ORNITHOCORE_DATA_DIR") or os.environ.get("FLAPSIM_DATA_DIR")
     if env:
         candidates.append(Path(env))
     candidates.append(default_cache_dir())
+    candidates.append(Path.home() / ".cache" / "lishu-flapsim" / "datasets")
     cwd = Path.cwd()
     candidates.append(cwd / "external_datasets")
     candidates.append(cwd.parent / "Lishu_FlapSim_Benchmarks" / "external_datasets")
@@ -87,7 +88,7 @@ def fetch_zenodo_benchmarks(dest_dir: str | Path | None = None, only: list[str] 
         sub.mkdir(parents=True, exist_ok=True)
         api_url = f"https://zenodo.org/api/records/{spec['record_id']}"
         print(f"\n[{name}] DOI {spec['doi']} ({spec['license']})")
-        req = urllib.request.Request(api_url, headers={"User-Agent": "Lishu-FlapSim/1.5"})
+        req = urllib.request.Request(api_url, headers={"User-Agent": "Lishu-OrnithoCore/2.1"})
         with urllib.request.urlopen(req, timeout=30) as resp:
             meta = json.loads(resp.read().decode("utf-8"))
         (sub / "_metadata.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -106,5 +107,5 @@ def fetch_zenodo_benchmarks(dest_dir: str | Path | None = None, only: list[str] 
             urllib.request.urlretrieve(dl_url, str(target))
             print(f"  [OK  ] Saved -> {target}")
 
-    print(f"\nDone. Run `flapsim validate --data-dir \"{root}\"` to execute open benchmarks.")
+    print(f"\nDone. Run `ornithocore validate --data-dir \"{root}\"` to execute open benchmarks.")
     return root
